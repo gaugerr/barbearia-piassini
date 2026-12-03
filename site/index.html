@@ -24,9 +24,9 @@
   <link rel="icon" type="image/jpeg" href="media/favicon.jpg">
   <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/logo.svg" as="image">
-  <link rel="stylesheet" href="css/style.css?v=5">
-  <script src="js/boot.js?v=5"></script>
-  <script src="js/main.js?v=5" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=6">
+  <script src="js/boot.js?v=6"></script>
+  <script src="js/main.js?v=6" defer></script>
 </head>
 <body>
 
@@ -38,7 +38,7 @@
   <div class="progress" aria-hidden="true"></div>
   <nav class="topnav" aria-label="Seções">
     <a class="brand" href="#">Piassini</a>
-    <div class="links"><a href="#servicos">Serviços</a><a href="#espaco">O espaço</a><a href="#galeria">Galeria</a><a href="#horarios">Horários</a><a href="#local">Localização</a></div>
+    <div class="links"><a href="#horarios">Horários</a><a href="#galeria">Galeria</a><a href="#servicos">Serviços</a><a href="#espaco">O espaço</a><a href="#local">Localização</a></div>
   </nav>
 
   <dialog class="lightbox" aria-label="Foto ampliada"><img alt=""></dialog>
@@ -68,11 +68,48 @@
 
     <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>Corte</span><span>Barba</span><span>Navalha</span><span>Arroio do Meio</span><span>Corte</span><span>Barba</span><span>Navalha</span><span>Arroio do Meio</span></div></div>
 
+    <section class="section surface" id="horarios">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow"><span>01</span> Horários</p>
+          <h2>Quando atendemos</h2>
+        </div>
+        <dl class="hours reveal">
+          <div class="row"><dt>Segunda a sexta</dt><span class="leader" aria-hidden="true"></span><dd>13h30 às 19h</dd></div>
+          <div class="row"><dt>Sábado</dt><span class="leader" aria-hidden="true"></span><dd>7h30 às 17h</dd></div>
+          <div class="row"><dt>Domingo</dt><span class="leader" aria-hidden="true"></span><dd>Fechado</dd></div>
+        </dl>
+        <p class="note reveal">Atendimento por ordem de chegada.</p>
+      </div>
+    </section>
+
+    <section class="section dark" id="galeria">
+      <div class="wrap">
+        <div class="reveal">
+          <p class="eyebrow"><span>02</span> Galeria</p>
+          <h2>O espaço e o ofício</h2>
+        </div>
+        <div class="gallery">
+          <!-- imagens extraídas do vídeo corte-2; confirmar autorização de imagem: barbeiro-atendendo, interior (pessoas ao fundo), barbeiro -->
+          <figure class="reveal"><img src="media/barbeiro-atendendo.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Barbeiro cortando o cabelo de um cliente, visto de lado"></figure>
+          <figure class="reveal"><img src="media/poste.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Poste de barbeiro listrado de vermelho, branco e azul"></figure>
+          <figure class="reveal"><img src="media/cadeira.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Cadeira de barbeiro em couro caramelo com detalhes cromados"></figure>
+          <figure class="reveal"><img src="media/fachada.webp" width="900" height="675" loading="lazy" decoding="async" alt="Fachada da Barbearia Piassini, com o letreiro na entrada"></figure>
+          <figure class="reveal"><img src="media/bancada.webp" width="900" height="900" loading="lazy" decoding="async" alt="Máquinas de corte organizadas sobre a bancada"></figure>
+          <figure class="reveal"><img src="media/interior.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Salão com parede de tijolos escuros, espelho e cadeira de barbeiro"></figure>
+          <p class="values reveal"><span>Disciplina</span><span>Execução</span><span>Foco</span></p>
+          <figure class="reveal"><img src="media/maquina.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Máquina de corte no acabamento da lateral da cabeça"></figure>
+          <figure class="reveal tall"><img src="media/pomadas.webp" width="900" height="900" loading="lazy" decoding="async" alt="Potes de pomada e pasta modeladora sobre a bancada de madeira"></figure>
+          <figure class="reveal"><img src="media/barbeiro.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Barbeiro de braços cruzados segurando tesouras"></figure>
+        </div>
+      </div>
+    </section>
+
     <!-- conteúdo provisório: serviços e preços -->
     <section class="section light" id="servicos">
       <div class="wrap">
         <div class="reveal">
-          <p class="eyebrow"><span>01</span> Serviços</p>
+          <p class="eyebrow"><span>03</span> Serviços</p>
           <h2>O que fazemos</h2>
         </div>
         <ul class="services reveal">
@@ -101,7 +138,6 @@
             <p>Acabamento discreto, sem exagero.</p>
           </li>
         </ul>
-        <p class="note reveal">Valores provisórios. Confirme no WhatsApp.</p>
         <a class="btn btn-dark reveal" href="https://wa.me/5551999316268?text=Ol%C3%A1!%20Quero%20saber%20sobre%20hor%C3%A1rios%20e%20servi%C3%A7os." target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
       </div>
     </section>
@@ -112,52 +148,14 @@
     <section class="section surface" id="espaco">
       <div class="wrap tour">
         <div class="tour-text reveal">
-          <p class="eyebrow"><span>02</span> O espaço</p>
+          <p class="eyebrow"><span>04</span> O espaço</p>
           <h2>Conheça a barbearia</h2>
           <p>Um passeio rápido pela barbearia e por Arroio do Meio.</p>
-        <p class="note">Vídeo sem falas.</p>
         </div>
         <video class="tour-video reveal" controls playsinline preload="none" poster="media/apresentacao.jpg" width="1080" height="1920">
           <source src="media/apresentacao.mp4" type="video/mp4">
           Seu navegador não reproduz vídeo.
         </video>
-      </div>
-    </section>
-
-    <section class="section dark" id="galeria">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="eyebrow"><span>03</span> Galeria</p>
-          <h2>O espaço e o ofício</h2>
-        </div>
-        <div class="gallery">
-          <!-- imagens extraídas do vídeo corte-2; confirmar autorização de imagem: barbeiro-atendendo, interior (pessoas ao fundo), barbeiro -->
-          <figure class="reveal"><img src="media/barbeiro-atendendo.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Barbeiro cortando o cabelo de um cliente, visto de lado"></figure>
-          <figure class="reveal"><img src="media/poste.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Poste de barbeiro listrado de vermelho, branco e azul"></figure>
-          <figure class="reveal"><img src="media/cadeira.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Cadeira de barbeiro em couro caramelo com detalhes cromados"></figure>
-          <figure class="reveal"><img src="media/fachada.webp" width="900" height="675" loading="lazy" decoding="async" alt="Fachada da Barbearia Piassini, com o letreiro na entrada"></figure>
-          <figure class="reveal"><img src="media/bancada.webp" width="900" height="900" loading="lazy" decoding="async" alt="Máquinas de corte organizadas sobre a bancada"></figure>
-          <figure class="reveal"><img src="media/interior.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Salão com parede de tijolos escuros, espelho e cadeira de barbeiro"></figure>
-          <p class="values reveal"><span>Disciplina</span><span>Execução</span><span>Foco</span></p>
-          <figure class="reveal"><img src="media/maquina.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Máquina de corte no acabamento da lateral da cabeça"></figure>
-          <figure class="reveal tall"><img src="media/pomadas.webp" width="900" height="900" loading="lazy" decoding="async" alt="Potes de pomada e pasta modeladora sobre a bancada de madeira"></figure>
-          <figure class="reveal"><img src="media/barbeiro.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Barbeiro de braços cruzados segurando tesouras"></figure>
-        </div>
-      </div>
-    </section>
-
-    <section class="section surface" id="horarios">
-      <div class="wrap">
-        <div class="reveal">
-          <p class="eyebrow"><span>04</span> Horários</p>
-          <h2>Quando atendemos</h2>
-        </div>
-        <dl class="hours reveal">
-          <div class="row"><dt>Segunda a sexta</dt><span class="leader" aria-hidden="true"></span><dd>13h30 às 19h</dd></div>
-          <div class="row"><dt>Sábado</dt><span class="leader" aria-hidden="true"></span><dd>7h30 às 17h</dd></div>
-          <div class="row"><dt>Domingo</dt><span class="leader" aria-hidden="true"></span><dd>Fechado</dd></div>
-        </dl>
-        <p class="note reveal">Atendimento por ordem de chegada.</p>
       </div>
     </section>
 

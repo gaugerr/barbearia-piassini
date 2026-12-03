@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Barbearia Piassini</title>
+  <defs>
+    <path id="arco-topo" d="M 118 262 Q 300 150 482 262"/>
+    <path id="arco-base" d="M 150 392 Q 300 520 450 392"/>
+  </defs>
+
+  <!-- Círculo de fundo bege -->
+  <circle cx="300" cy="300" r="290" fill="#F1E0C2"/>
+
+  <!-- Losango decorativo atrás do rosto -->
+  <rect x="222" y="222" width="156" height="156" transform="rotate(45 300 300)" fill="none" stroke="#333" stroke-width="5"/>
+
+  <!-- Faixa superior -->
+  <path d="M 95 248 Q 300 130 505 248 L 505 292 Q 300 176 95 292 Z" fill="#333"/>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="10" fill="#F1E0C2" text-anchor="middle">
+    <textPath href="#arco-topo" startOffset="50%">· BARBEARIA ·</textPath>
+  </text>
+
+  <!-- Faixa inferior -->
+  <path d="M 120 352 Q 300 500 480 352 L 480 404 Q 300 548 120 404 Z" fill="#333"/>
+  <text font-family="Georgia, 'Times New Roman', serif" font-size="58" letter-spacing="14" fill="#F1E0C2" text-anchor="middle">
+    <textPath href="#arco-base" startOffset="50%">PIASSINI</textPath>
+  </text>
+
+  <!-- Tesouras -->
+  <g fill="none" stroke="#333" stroke-width="5" stroke-linecap="round">
+    <line x1="150" y1="300" x2="220" y2="330"/>
+    <line x1="150" y1="330" x2="220" y2="300"/>
+    <circle cx="150" cy="300" r="8"/>
+    <circle cx="150" cy="330" r="8"/>
+    <line x1="450" y1="300" x2="380" y2="330"/>
+    <line x1="450" y1="330" x2="380" y2="300"/>
+    <circle cx="450" cy="300" r="8"/>
+    <circle cx="450" cy="330" r="8"/>
+  </g>
+
+  <!-- Rosto simplificado: cabelo, óculos e barba -->
+  <g fill="#333">
+    <path d="M 262 230 Q 300 196 340 232 Q 352 240 340 250 L 262 250 Q 252 240 262 230 Z"/>
+    <path d="M 264 240 Q 300 214 338 240 L 338 292 Q 300 306 264 292 Z"/>
+    <path d="M 258 292 Q 262 350 300 366 Q 338 350 342 292 Q 330 330 300 336 Q 270 330 258 292 Z"/>
+  </g>
+  <rect x="270" y="262" width="26" height="16" rx="4" fill="#F1E0C2"/>
+  <rect x="304" y="262" width="26" height="16" rx="4" fill="#F1E0C2"/>
+</svg>

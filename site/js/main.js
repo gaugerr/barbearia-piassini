@@ -1,0 +1,43 @@
+const root = document.documentElement;
+
+// Abertura: pula com toque, clique ou tecla; remove o overlay do DOM ao terminar.
+const overlay = document.querySelector('.intro-overlay');
+if (overlay) {
+  if (!root.classList.contains('intro')) {
+    overlay.remove();
+  } else {
+    try { sessionStorage.setItem('intro', '1'); } catch (e) { /* ignora */ }
+    const end = (skip) => {
+      clearTimeout(timer);
+      if (skip) root.classList.remove('intro');
+      overlay.remove();
+    };
+    const timer = setTimeout(() => end(false), 1850);
+    ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => end(true), { once: true }));
+  }
+}
+
+// Revelação ao rolar.
+const items = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.15 });
+  items.forEach((el) => io.observe(el));
+} else {
+  items.forEach((el) => el.classList.add('in'));
+}
+
+// Mapa sob demanda: o iframe só existe depois do clique.
+const mapBox = document.querySelector('.map');
+mapBox?.querySelector('.map-load').addEventListener('click', () => {
+  const f = document.createElement('iframe');
+  f.src = mapBox.dataset.src;
+  f.title = 'Localização da Barbearia Piassini';
+  f.loading = 'lazy';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  mapBox.replaceChildren(f);
+});

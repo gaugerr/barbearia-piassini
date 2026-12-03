@@ -1,0 +1,5 @@
+# MVP sem domínio definitivo: a barra de indexação é a meta <meta name="robots" content="noindex"> de cada página.
+# O rastreamento fica liberado de propósito, senão os buscadores não leriam o noindex.
+# Com o domínio definitivo: remover o noindex do HTML e acrescentar a linha "Sitemap: https://DOMINIO/sitemap.xml".
+User-agent: *
+Disallow:

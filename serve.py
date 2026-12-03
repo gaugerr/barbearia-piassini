@@ -5,6 +5,15 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 
+def _headers(root):
+    # lê só o bloco /* do _headers (formato do Cloudflare Pages)
+    try:
+        lines = open(os.path.join(root, '_headers'), encoding='utf-8').read().splitlines()
+    except OSError:
+        return []
+    return [tuple(l.strip().split(': ', 1)) for l in lines if l.startswith('  ') and ': ' in l]
+
+
 class Handler(SimpleHTTPRequestHandler):
     rng = None
 
@@ -34,6 +43,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def end_headers(self):
         self.send_header('Accept-Ranges', 'bytes')
+        for k, v in _headers(self.directory):
+            self.send_header(k, v)
         self.send_header('Cache-Control', 'no-cache')  # dev: o celular não fica com CSS/JS antigo
         super().end_headers()
 

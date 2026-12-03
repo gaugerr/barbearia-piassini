@@ -3,31 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'">
   <title>Barbearia Piassini | Corte e barba em Arroio do Meio</title>
   <meta name="description" content="Barbearia Piassini em Arroio do Meio, RS. Corte e barba com disciplina e foco, por ordem de chegada.">
   <!-- conteúdo provisório: remover noindex só na publicação definitiva -->
   <meta name="robots" content="noindex">
-  <!-- publicação: trocar SEU-DOMINIO pelo domínio real (og:image, canonical e JSON-LD) -->
-  <link rel="canonical" href="https://SEU-DOMINIO/">
+  <!-- MVP no domínio provisório .pages.dev (og:url/og:image). Com o domínio definitivo: trocar aqui, adicionar <link rel="canonical">, remover noindex e atualizar sitemap.xml -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="Barbearia Piassini">
   <meta property="og:title" content="Barbearia Piassini | Corte e barba em Arroio do Meio">
   <meta property="og:description" content="Corte e barba com disciplina e foco, por ordem de chegada.">
-  <meta property="og:url" content="https://SEU-DOMINIO/">
-  <meta property="og:image" content="https://SEU-DOMINIO/media/og.jpg">
+  <meta property="og:url" content="https://barbearia-piassini.pages.dev/">
+  <meta property="og:image" content="https://barbearia-piassini.pages.dev/media/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Barbearia Piassini", "description": "Corte e barba com disciplina e foco, por ordem de chegada.", "telephone": "+55 51 99931-6268", "image": "https://SEU-DOMINIO/media/og.jpg", "url": "https://SEU-DOMINIO/", "sameAs": ["https://www.instagram.com/barbearia_piassini/"], "address": {"@type": "PostalAddress", "streetAddress": "R. Rui Barbosa", "addressLocality": "Arroio do Meio", "addressRegion": "RS", "postalCode": "95940-000", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -29.395381, "longitude": -51.954226}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:30", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:30", "closes": "17:00"}]}</script>
+  <!-- dados demonstrativos (MVP, página com noindex): endereço sem número; confirmar tudo com o dono antes de indexar. Tipo HairSalon: BarberShop não existe no schema.org -->
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "HairSalon", "name": "Barbearia Piassini", "description": "Corte e barba com disciplina e foco, por ordem de chegada.", "telephone": "+55 51 99931-6268", "sameAs": ["https://www.instagram.com/barbearia_piassini/"], "address": {"@type": "PostalAddress", "streetAddress": "R. Rui Barbosa", "addressLocality": "Arroio do Meio", "addressRegion": "RS", "postalCode": "95940-000", "addressCountry": "BR"}, "geo": {"@type": "GeoCoordinates", "latitude": -29.395381, "longitude": -51.954226}, "openingHoursSpecification": [{"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "13:30", "closes": "19:00"}, {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "07:30", "closes": "17:00"}]}</script>
   <meta name="theme-color" content="#0D0D0D">
   <link rel="icon" type="image/jpeg" href="media/favicon.jpg">
   <link rel="preload" href="fonts/cinzel.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="media/logo.svg" as="image">
-  <link rel="stylesheet" href="css/style.css?v=4">
-  <script src="js/boot.js?v=4"></script>
-  <script src="js/main.js?v=4" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/boot.js?v=5"></script>
+  <script src="js/main.js?v=5" defer></script>
 </head>
 <body>
 
@@ -116,6 +115,7 @@
           <p class="eyebrow"><span>02</span> O espaço</p>
           <h2>Conheça a barbearia</h2>
           <p>Um passeio rápido pela barbearia e por Arroio do Meio.</p>
+        <p class="note">Vídeo sem falas.</p>
         </div>
         <video class="tour-video reveal" controls playsinline preload="none" poster="media/apresentacao.jpg" width="1080" height="1920">
           <source src="media/apresentacao.mp4" type="video/mp4">
@@ -133,14 +133,14 @@
         <div class="gallery">
           <!-- imagens extraídas do vídeo corte-2; confirmar autorização de imagem: barbeiro-atendendo, interior (pessoas ao fundo), barbeiro -->
           <figure class="reveal"><img src="media/barbeiro-atendendo.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Barbeiro cortando o cabelo de um cliente, visto de lado"></figure>
-          <figure class="reveal"><img src="media/fachada.webp" width="900" height="675" loading="lazy" decoding="async" alt="Fachada da Barbearia Piassini, com o letreiro na entrada"></figure>
-          <figure class="reveal"><img src="media/interior.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Salão com parede de tijolos escuros, espelho e cadeira de barbeiro"></figure>
-          <figure class="reveal"><img src="media/bancada.webp" width="900" height="900" loading="lazy" decoding="async" alt="Máquinas de corte organizadas sobre a bancada"></figure>
           <figure class="reveal"><img src="media/poste.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Poste de barbeiro listrado de vermelho, branco e azul"></figure>
-          <p class="values reveal"><span>Disciplina</span><span>Execução</span><span>Foco</span></p>
-          <figure class="reveal"><img src="media/pomadas.webp" width="900" height="900" loading="lazy" decoding="async" alt="Potes de pomada e pasta modeladora sobre a bancada de madeira"></figure>
           <figure class="reveal"><img src="media/cadeira.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Cadeira de barbeiro em couro caramelo com detalhes cromados"></figure>
+          <figure class="reveal"><img src="media/fachada.webp" width="900" height="675" loading="lazy" decoding="async" alt="Fachada da Barbearia Piassini, com o letreiro na entrada"></figure>
+          <figure class="reveal"><img src="media/bancada.webp" width="900" height="900" loading="lazy" decoding="async" alt="Máquinas de corte organizadas sobre a bancada"></figure>
+          <figure class="reveal"><img src="media/interior.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Salão com parede de tijolos escuros, espelho e cadeira de barbeiro"></figure>
+          <p class="values reveal"><span>Disciplina</span><span>Execução</span><span>Foco</span></p>
           <figure class="reveal"><img src="media/maquina.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Máquina de corte no acabamento da lateral da cabeça"></figure>
+          <figure class="reveal tall"><img src="media/pomadas.webp" width="900" height="900" loading="lazy" decoding="async" alt="Potes de pomada e pasta modeladora sobre a bancada de madeira"></figure>
           <figure class="reveal"><img src="media/barbeiro.webp" width="900" height="1125" loading="lazy" decoding="async" alt="Barbeiro de braços cruzados segurando tesouras"></figure>
         </div>
       </div>

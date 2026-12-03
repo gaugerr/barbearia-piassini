@@ -1,0 +1,10 @@
+# Cabeçalhos do Cloudflare Pages (também lidos pelo serve.py no desenvolvimento).
+# frame-ancestors só funciona em cabeçalho HTTP, por isso o CSP saiu da meta tag.
+# HSTS sem includeSubDomains/preload: vale só para este host; avaliar quando houver domínio próprio.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; frame-src https://www.google.com; connect-src 'self'; base-uri 'self'; object-src 'none'; form-action 'none'; frame-ancestors 'none'
+  Strict-Transport-Security: max-age=15552000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

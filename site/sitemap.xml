@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- MVP sem domínio definitivo: nenhuma URL listada de propósito (o sitemap exige URL absoluta e a página está com noindex).
+     Ao definir o domínio, acrescentar: <url><loc>https://DOMINIO/</loc></url> -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"></urlset>

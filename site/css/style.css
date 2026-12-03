@@ -98,6 +98,7 @@ h3 { font: 600 1.125rem/1.3 var(--sans); }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
 .hero-hours { margin-top: 2rem; color: var(--warm); max-width: 40ch; }
 .hero-content { text-shadow: 0 1px 14px rgba(0, 0, 0, 0.55); }
+.hero-content .btn { text-shadow: none; }
 @media (min-width: 1024px) {
   .hero-media { inset: auto; top: 50%; right: clamp(1.5rem, 8vw, 8rem); height: min(84%, 760px); aspect-ratio: 9 / 16; transform: translateY(-50%); border: 1px solid var(--gold); }
   .hero-media::after { display: none; }
@@ -126,6 +127,7 @@ h3 { font: 600 1.125rem/1.3 var(--sans); }
 .gallery { columns: 2; column-gap: 0.75rem; }
 .gallery > * { break-inside: avoid; margin-bottom: 0.75rem; }
 .gallery img { width: 100%; height: auto; background: var(--surface); }
+.gallery .tall img { aspect-ratio: 4 / 5; object-fit: cover; } /* recorta quadradas para 4:5 e equilibrar as colunas */
 @media (min-width: 1024px) { .gallery { columns: 3; column-gap: 1rem; } .gallery > * { margin-bottom: 1rem; } }
 .values { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; min-height: 10rem; padding: 1.25rem 1rem; background: var(--surface); border: 1px solid var(--gold); font: 700 clamp(1rem, 3.4vw, 2rem)/1.2 var(--serif); text-transform: uppercase; letter-spacing: 0.08em; color: var(--beige); overflow-wrap: anywhere; }
 
@@ -166,8 +168,8 @@ section[id] { scroll-margin-top: 4rem; }
 @keyframes grow { to { transform: scaleX(1); } }
 
 /* ===== Texto gigante ao fundo da galeria ===== */
-#galeria { position: relative; overflow: hidden; }
-#galeria::before { content: "PIASSINI"; position: absolute; top: 4rem; left: 5vw; font: 700 18vw/1 var(--serif); letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgba(184, 151, 90, 0.28); white-space: nowrap; pointer-events: none; }
+#galeria { position: relative; overflow: hidden; padding-top: calc(18vw + 2rem); } /* faixa do texto gigante, acima do número 03 */
+#galeria::before { content: "PIASSINI"; position: absolute; top: 1rem; left: 5vw; font: 700 18vw/1 var(--serif); letter-spacing: 0.04em; color: transparent; -webkit-text-stroke: 1px rgba(184, 151, 90, 0.28); white-space: nowrap; pointer-events: none; }
 #galeria .wrap { position: relative; }
 @supports (animation-timeline: view()) { #galeria::before { animation: slide linear both; animation-timeline: view(); } }
 @keyframes slide { from { transform: translateX(3vw); } to { transform: translateX(-3vw); } }
@@ -179,6 +181,11 @@ section[id] { scroll-margin-top: 4rem; }
 .foot-name { font: 700 1.125rem/1.3 var(--serif); text-transform: uppercase; letter-spacing: 0.12em; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.75rem; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--beige); }
+
+/* ===== Página 404 ===== */
+.nf { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: 2rem clamp(1.25rem, 5vw, 3rem); max-width: 1100px; margin: 0 auto; background: none; }
+.nf h1 { font: 700 clamp(2rem, 8vw, 3.5rem)/1.1 var(--serif); text-transform: uppercase; letter-spacing: 0.04em; }
+.nf .eyebrow { margin: 0; color: var(--gold); }
 
 /* ===== Grão estático (arquivo próprio, por causa do CSP) ===== */
 body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("../media/grain.svg"); opacity: 0.07; }

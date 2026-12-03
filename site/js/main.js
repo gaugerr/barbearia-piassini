@@ -12,7 +12,7 @@ if (overlay) {
       if (skip) root.classList.remove('intro');
       overlay.remove();
     };
-    const timer = setTimeout(() => end(false), 1850);
+    const timer = setTimeout(() => end(false), 2850);
     ['pointerdown', 'keydown'].forEach((ev) => addEventListener(ev, () => end(true), { once: true }));
   }
 }
@@ -36,12 +36,25 @@ if (hv && !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.
   new IntersectionObserver(([e]) => (e.isIntersecting ? hv.play().catch(() => {}) : hv.pause())).observe(hv);
 }
 
-// CTA fixo: aparece quando o hero sai da tela.
-const cta = document.querySelector('.sticky-cta');
-if (cta && 'IntersectionObserver' in window) {
-  new IntersectionObserver(([e]) => cta.classList.toggle('show', !e.isIntersecting))
+// CTA fixo e menu do topo: aparecem quando o hero sai da tela.
+const bars = document.querySelectorAll('.sticky-cta, .topnav');
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => bars.forEach((b) => b.classList.toggle('show', !e.isIntersecting)))
     .observe(document.querySelector('.hero'));
 }
+
+// Galeria: clique (ou Enter) amplia a foto; clique ou Esc fecha.
+const lb = document.querySelector('.lightbox');
+document.querySelectorAll('.gallery figure').forEach((f) => {
+  const open = () => { const i = f.querySelector('img'); lb.firstElementChild.src = i.src; lb.firstElementChild.alt = i.alt; lb.showModal(); };
+  const img = f.querySelector('img'), done = () => f.classList.add('ld');
+  if (img.complete) done(); else ['load', 'error'].forEach((ev) => img.addEventListener(ev, done, { once: true }));
+  f.tabIndex = 0;
+  f.setAttribute('role', 'button');
+  f.addEventListener('click', open);
+  f.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+});
+lb?.addEventListener('click', () => lb.close());
 
 // Mapa sob demanda: o iframe só existe depois do clique.
 const mapBox = document.querySelector('.map');

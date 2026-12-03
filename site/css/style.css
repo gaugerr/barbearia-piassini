@@ -10,6 +10,8 @@
   --warm: #F2EDE4;
   --muted-dark: #B9B09F;
   --muted-light: #4A4A4A;
+  --gold: #B8975A;
+  --gold-light: #7A5C22;
   --serif: "Cinzel", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
 }
@@ -35,9 +37,12 @@ a { color: inherit; }
 .light .note { color: var(--muted-light); }
 .note { font-size: 0.9375rem; margin-top: 1rem; }
 
-.eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.75rem; }
-.eyebrow span { margin-right: 0.75rem; opacity: 0.7; font-variant-numeric: tabular-nums; }
+.eyebrow { font-size: 0.875rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; margin-bottom: 0.5rem; }
+.eyebrow span { display: block; margin-bottom: 0.25rem; font: 700 clamp(3.5rem, 12vw, 6rem)/1 var(--serif); letter-spacing: 0; color: var(--gold); }
+.light .eyebrow span { color: var(--gold-light); }
 h2 { font: 700 clamp(1.75rem, 5vw, 2.75rem)/1.15 var(--serif); text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: clamp(2rem, 5vw, 3.5rem); }
+h2::after { content: ""; display: block; width: 56px; height: 2px; margin-top: 1rem; background: var(--gold); }
+.light h2::after { background: var(--gold-light); }
 h3 { font: 600 1.125rem/1.3 var(--sans); }
 
 /* ===== Botões ===== */
@@ -69,7 +74,7 @@ h3 { font: 600 1.125rem/1.3 var(--sans); }
 /* ===== 1. Hero ===== */
 .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; padding-block: 1.5rem clamp(2.5rem, 8vw, 5rem); overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; background: var(--surface); }
-.hero-bg::before, .hero-bg::after { content: ""; position: absolute; top: 50%; right: -10%; aspect-ratio: 1; border: 1px solid var(--graphite); transform: translateY(-50%) rotate(45deg); }
+.hero-bg::before, .hero-bg::after { content: ""; position: absolute; top: 50%; right: -10%; aspect-ratio: 1; border: 1px solid rgba(184, 151, 90, 0.4); transform: translateY(-50%) rotate(45deg); }
 .hero-bg::before { width: min(95vw, 720px); }
 .hero-bg::after { width: min(65vw, 480px); right: calc(-10% + min(15vw, 120px)); }
 .hero-top, .hero-content { position: relative; }
@@ -103,10 +108,20 @@ address .note { display: inline; margin: 0; }
 .map iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
 /* ===== 6. Rodapé ===== */
-.foot { padding-block: 3rem; border-top: 1px solid var(--graphite); }
+.foot { padding-block: 3rem; border-top: 1px solid var(--gold); }
 .foot-name { font: 700 1.125rem/1.3 var(--serif); text-transform: uppercase; letter-spacing: 0.12em; }
 .foot-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 0.75rem; }
 .foot-links a { display: inline-flex; align-items: center; min-height: 44px; color: var(--beige); }
+
+/* ===== Grão estático (arquivo próprio, por causa do CSP) ===== */
+body::after { content: ""; position: fixed; inset: 0; z-index: 50; pointer-events: none; background: url("../media/grain.svg"); opacity: 0.07; }
+
+/* ===== CTA fixo no celular: aparece depois do hero (main.js) ===== */
+.sticky-cta { position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; justify-content: center; padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--gold); transform: translateY(100%); visibility: hidden; transition: transform 0.3s ease, visibility 0s 0.3s; }
+.sticky-cta.show { transform: none; visibility: visible; transition-delay: 0s; }
+.sticky-cta .btn { width: 100%; max-width: 420px; }
+@media (max-width: 767px) { .foot { padding-bottom: 6rem; } }
+@media (min-width: 768px) { .sticky-cta { display: none; } }
 
 /* ===== Revelação ao rolar (só com JS) ===== */
 .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
@@ -145,6 +160,6 @@ address .note { display: inline; margin: 0; }
   .intro-overlay { display: none !important; }
   .intro .hero-bg, .intro .hero-content > * { animation: none; }
   .js .reveal { opacity: 1; transform: none; transition: none; }
-  .btn { transition: none; }
+  .btn, .sticky-cta { transition: none; }
   .btn:hover { transform: none; }
 }

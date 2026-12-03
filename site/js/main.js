@@ -30,6 +30,13 @@ if ('IntersectionObserver' in window) {
   items.forEach((el) => el.classList.add('in'));
 }
 
+// CTA fixo: aparece quando o hero sai da tela.
+const cta = document.querySelector('.sticky-cta');
+if (cta && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => cta.classList.toggle('show', !e.isIntersecting))
+    .observe(document.querySelector('.hero'));
+}
+
 // Mapa sob demanda: o iframe só existe depois do clique.
 const mapBox = document.querySelector('.map');
 mapBox?.querySelector('.map-load').addEventListener('click', () => {

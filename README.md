@@ -4,9 +4,9 @@ Landing estática (HTML, CSS e JS vanilla). Só a pasta `site/` é servida.
 
 ## Rodar localmente
 ```
-python3 -m http.server 8080 --directory site
+python3 serve.py
 ```
-Abra http://localhost:8080.
+Abra http://localhost:8080. O `serve.py` existe porque o `http.server` padrão não aceita Range, e o Safari/iOS exige isso para tocar vídeo.
 
 ## Estrutura
 - `site/`: página, estilos, scripts, fontes e mídia.

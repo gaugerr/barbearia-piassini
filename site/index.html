@@ -25,6 +25,12 @@
   <main>
     <section class="hero dark">
       <div class="hero-bg" aria-hidden="true"></div>
+      <!-- vídeo do hero: confirmar autorização de imagem do barbeiro e dos clientes visíveis -->
+      <div class="hero-media" aria-hidden="true">
+        <video class="hero-video" muted loop playsinline preload="auto" poster="media/hero.jpg" width="720" height="1280">
+          <source src="media/hero.mp4" type="video/mp4">
+        </video>
+      </div>
       <div class="wrap hero-top">
         <img src="media/logo.svg" alt="Logo da Barbearia Piassini" width="88" height="88">
       </div>
@@ -36,6 +42,7 @@
           <a class="btn btn-ghost" href="https://maps.app.goo.gl/qCx9JVbftK3t9z3o8" target="_blank" rel="noopener noreferrer">Como chegar</a>
         </div>
         <p class="hero-hours">Seg a sex 13h30–19h · Sáb 7h30–17h · por ordem de chegada</p>
+        <button type="button" class="hero-toggle">Pausar vídeo</button>
       </div>
     </section>
 
@@ -79,10 +86,25 @@
 
     <!-- agendamento: seção futura, id="agendar" -->
 
+    <!-- vídeo: confirmar autorização de imagem (pessoa) e uso da marca de bebida que aparece; comprimir antes de publicar -->
+    <section class="section surface" id="espaco">
+      <div class="wrap tour">
+        <div class="tour-text reveal">
+          <p class="eyebrow"><span>02</span> O espaço</p>
+          <h2>Conheça a barbearia</h2>
+          <p>Um passeio rápido pela barbearia e por Arroio do Meio.</p>
+        </div>
+        <video class="tour-video reveal" controls playsinline preload="none" poster="media/apresentacao.jpg" width="1080" height="1920">
+          <source src="media/apresentacao.mp4" type="video/mp4">
+          Seu navegador não reproduz vídeo.
+        </video>
+      </div>
+    </section>
+
     <section class="section dark" id="galeria">
       <div class="wrap">
         <div class="reveal">
-          <p class="eyebrow"><span>02</span> Galeria</p>
+          <p class="eyebrow"><span>03</span> Galeria</p>
           <h2>O espaço e o ofício</h2>
         </div>
         <div class="gallery">
@@ -106,7 +128,7 @@
     <section class="section surface" id="horarios">
       <div class="wrap">
         <div class="reveal">
-          <p class="eyebrow"><span>03</span> Horários</p>
+          <p class="eyebrow"><span>04</span> Horários</p>
           <h2>Quando atendemos</h2>
         </div>
         <dl class="hours reveal">
@@ -121,7 +143,7 @@
     <section class="section light" id="local">
       <div class="wrap">
         <div class="reveal">
-          <p class="eyebrow"><span>04</span> Localização</p>
+          <p class="eyebrow"><span>05</span> Localização</p>
           <h2>Como chegar</h2>
         </div>
         <!-- provisório: número da casa a confirmar -->

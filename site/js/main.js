@@ -30,6 +30,20 @@ if ('IntersectionObserver' in window) {
   items.forEach((el) => el.classList.add('in'));
 }
 
+// Vídeo do hero: toca sem som e em loop; pausa fora da tela, com movimento reduzido ou economia de dados.
+const hv = document.querySelector('.hero-video');
+const toggle = document.querySelector('.hero-toggle');
+if (hv && toggle) {
+  let want = !matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+  let visible = true;
+  const sync = () => {
+    if (want && visible) hv.play().catch(() => {}); else hv.pause();
+    toggle.textContent = want ? 'Pausar vídeo' : 'Reproduzir vídeo';
+  };
+  toggle.addEventListener('click', () => { want = !want; sync(); });
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }).observe(hv);
+}
+
 // CTA fixo: aparece quando o hero sai da tela.
 const cta = document.querySelector('.sticky-cta');
 if (cta && 'IntersectionObserver' in window) {

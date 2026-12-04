@@ -192,9 +192,24 @@ section[id] { scroll-margin-top: 4rem; }
 @media (pointer: coarse) { .foot-col a { min-height: 44px; } }
 @media (min-width: 768px) { .foot-grid { grid-template-columns: 1.4fr 1fr 1.2fr; gap: 3rem; } .foot-id { grid-column: auto; } }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 1.5rem; margin-top: 2.5rem; padding-block: 0.5rem; border-top: 1px solid rgba(241, 224, 194, 0.16); font-size: 0.875rem; color: var(--muted-dark); }
-.foot-credit a { display: inline-flex; align-items: center; min-height: 44px; color: var(--beige); text-underline-offset: 0.25em; }
-.foot-credit a:hover { color: var(--gold); }
+.foot-legal a, .foot-credit a { display: inline-flex; align-items: center; min-height: 44px; color: var(--beige); text-underline-offset: 0.25em; }
+.foot-legal a:hover, .foot-credit a:hover { color: var(--gold); }
+.foot-legal a { color: var(--muted-dark); text-decoration: underline; text-underline-offset: 0.25em; }
 @media (max-width: 767px) { .foot-bottom { flex-direction: column; align-items: flex-start; } .foot-bottom > p:first-child { padding-top: 0.75rem; } }
+
+/* ===== Página de política de privacidade ===== */
+.legal { max-width: 46rem; margin: 0 auto; padding: clamp(2rem, 6vw, 4rem) clamp(1.25rem, 5vw, 3rem) 4rem; background: none; }
+.legal-brand { display: inline-flex; align-items: center; gap: 0.75rem; min-height: 56px; color: var(--beige); text-decoration: none; font: 700 1rem/1.2 var(--serif); text-transform: uppercase; letter-spacing: 0.12em; }
+.legal h1 { margin-top: 2rem; font: 700 clamp(2rem, 7vw, 3rem)/1.1 var(--serif); text-transform: uppercase; letter-spacing: 0.04em; }
+.legal .note { margin: 0.75rem 0 1.5rem; }
+.legal h2 { margin: 2.25rem 0 0.5rem; font-size: 1.125rem; letter-spacing: 0.06em; }
+.legal h2::after { display: none; }
+.legal p, .legal li { max-width: 62ch; }
+.legal ul { list-style: disc; padding-left: 1.25rem; }
+.legal li + li { margin-top: 0.5rem; }
+.legal a:not(.btn):not(.legal-brand) { color: var(--beige); text-underline-offset: 0.2em; }
+.legal a:not(.btn):not(.legal-brand):hover { color: var(--gold); }
+.legal-back.btn { margin-top: 2.5rem; }
 
 /* ===== Página 404 ===== */
 .nf { min-height: 100vh; min-height: 100svh; display: grid; align-content: center; justify-items: start; gap: 1.25rem; padding: 2rem clamp(1.25rem, 5vw, 3rem); max-width: 1100px; margin: 0 auto; background: none; }
